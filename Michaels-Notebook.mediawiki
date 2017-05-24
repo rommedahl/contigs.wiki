@@ -1,0 +1,3 @@
+Inlägg 1
+Datum: 24/5 2017
+Idag klonade jag repon och satte mig in projektets problem. Vi hade ett gruppmöte där vi diskuterade data och problemformuleringar. Det viktigaste vi kom fram till var att vi kunde reducera data med de DNA-segment som helt innehölls i ett annat (givet antagande om att vi har data på alla matchningar). Vi kom även fram till att vi genom en grafstuktur kunde dela upp DNA-segmenten i grupper genom att bilda delgrafer med bfs. 
