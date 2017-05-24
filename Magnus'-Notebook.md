@@ -1,6 +1,17 @@
 ### 24 Maj, 2017
 
 Dear notebook,
-Today, so far, I've read "A Quick Guide to Organizing Computational Biology" and discussed a lil' with my teammates, and considered how to integrate Bash in our project, considering pipelining between python scripts as the main role of Bash. 
+Today, so far, I've read "A Quick Guide to Organizing Computational Biology" and discussed a lil' with my teammates, and considered how to integrate Bash in our project, I have an idea that pipelining yo and from python scripts should be the main role of Bash, but this seems not to be a shared idea. 
 
 http://journals.plos.org/ploscompbiol/article/file?id=10.1371/journal.pcbi.1000424&type=printable
+
+We have established a common understanding of the task at hand, discussing subjects such as what does an overlap mean, what does "partition into subproblems mean", what is complexity, graph representation etc
+
+A major question is: Can we safely assume that all overlaps are represented in the data? What is worse that we filter too much or too little? Can a certain percentage of a contig not be chromosome while the remaining percentage is? Are we to keep contigs that are only partially interesting? 
+
+An idea for gameplan is:
+1. Filter 
+2. Represent as graph
+3. Find component graphs
+4. Only keep those vertices on the diameter of the graph and thusly create nice "stairs".
+
