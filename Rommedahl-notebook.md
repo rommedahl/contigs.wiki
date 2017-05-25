@@ -11,40 +11,48 @@ För att pussla ihop data så har först enskilda contiger matchats mot varandra
 > id1 :  [~~{S1~~~E1}    |L1|%.f
 > id2 :     {S2~~~E2}~~] |L2|/Rx
 > ```
-> I den första raden är id1 en kod för identiteten för den första contigen. S1 och E1 är den första positionen och sista positionen i den första contigen som är gemensam med den andra contigen, som markeras med { } parenteser. Positioner räknas från 0. L1 är längden för den första sekvensen. %.f anger andelen positioner i snittet som överensstämmer mellan två contiger.
+> I den första raden är id1 en kod för identiteten för den första contigen. S1 och E1 är den första positionen och sista positionen i den första contigen som är gemensam med den andra contigen, som markeras med {klammer}-parenteser. Positioner räknas från 0. L1 är längden för den första sekvensen. %.f anger andelen positioner i snittet som överensstämmer mellan två contiger.
 I den andra raden så är S2, E2 och L2 mått för den andra contigen som motsvarar dem i den första contigen. Rx är ett värde på i vilken riktning som den andra contigen har matchats mot den första contigen. Om man tänker sig en referensriktning för den DNA-kedja som ska kartläggas, så vet man *inte* vid läsning och registrering av en contig om det sker i referensriktningen eller ej. Så därför testas contiger för matchning emellan i båda riktningarna och det sker då genom att den andra contigen läses i både framåt och bakåt relativt hur den registrerades. Om matchningen sker i inläsningsriktningen så kodas det med en 0, annars med 1.
 
+## Avsnitt om problemet (ska skrivas)
+-Antal contiger total längd relativt hela granens DNA-sträng samt längd på de delar som tror innehålla gener. Referens till texterna nedan.
+
 ## Egenskaper och problem med data
-För genomföra uppgiften så måste data rensas innan den faktiska analysen av olika contiger och deras kopplingar till varandra analyseras. Det ursprungliga datasetet är på 64,1 miljoner rader så en reducering är också önskad för att göra analysen hanterlig. Mycket av detta sker med UNIX-verktyg.
+För genomföra uppgiften så måste data rensas innan den faktiska analysen av olika contiger och deras kopplingar till varandra analyseras. Det ursprungliga datasetet är på 64,1 miljoner rader och 11,4 miljoner contiger så en reducering är också önskad för att göra analysen hanterlig. Mycket av detta sker med UNIX-verktyg.
 
 ### Icke destruktiv datareducering
 Allra först så kan en icke destruktiv rensning göras. Vid en granskning så visar det sig t.ex. att vissa rader upprepas med exakt samma data, vilka kan tas bort utan att reducera mängden information. Detta görs enkelt med programmet `uniq`, detta ger en beskedlig minskning av data med 14 tusen observationer.
 Det finns fler rader som innehåller samma information men, då utan att raderna är identiska. Det sker om två observationer för samma överlappning görs men där ordningen dem emellan är spegelvänd.
 Detta kan korrigeras genom att ordningen på kolumnerna i raderna standardiseras med `awk`. Därefter sorteras data med `sort` för att till sist reduceras med `uniq`. Detta ger ingen större minskning, men helt unika dataobservationer.
-Efter den icke destruktiva datareduceringen så innehåller datasetet `64042260` observationer.
+Efter den icke destruktiva datareduceringen så innehåller datasetet `64042260` observationer samt `11393435` contiger och beräkningar i avsnitten nedan görs på detta.
 
 ### Ytterligare datareducering
 Ytterligare reducering av data sker utifrån datas beskaffenhet är till syfte att ta bort onödig och överflödig information för att minska datamängden och förenkla senare dataanalys. Nedan presenteras var för sig ett antal koncept och idéer om hur detta kan göras, och sedan följer en diskussion om hur och i vilken ordning det bäst genomförs.
 
 #### Helt överlappade contiger
-Om man undersöker data så finner man ett stort antal överlappningar där den ena mindre contigen helt ryms inom sekvensen hos den andra.
+Om man undersöker data så finner man överlappningar där den ena mindre contigen helt ryms inom sekvensen hos den andra.
 
 > **Illustration av hur en contig helt överlappar en annan contig** 
 > ```
 > C1 :  [~~{4~~~~10}~~] |12|%.f
 > C2 :     {0~~~~~6}    | 6|/Rx
 > ```
-> Som det kan ses i den undre contigen så börjar överlappningen på position 0, och slutpositionen är den samma som längden.
+> Som det kan ses i den undre contigen C2 så börjar överlappningen på position 0, och slutpositionen 6 är den samma som längden.
 
-Detta innebär att den kortare contigen inte tillför något data som inte den längre contigen redan innehåller. Utifrån det resonemanget så kan denna observation kastas. Den skulle dock kunna vara informativ om det är så att den kortare contigen innehåller överlappningar till relevanta contiger som den längre contigen saknar överlappningar till. Detta borde dock inte vara fallet i de intressanta delarna av DNA-t med hög komplexitet. Det borde också vara så att många observationer där felaktiga matchningar gjorts är då korta contiger med låg komplexitet matchat mot andra sekvenser med låg komplexitet. Dessa överlappningar försvinner om dessa observationer tas bort.
+Detta innebär att den kortare contigen inte tillför något data som inte den längre contigen redan innehåller. Utifrån det resonemanget så kan denna observation kastas. Den skulle dock kunna vara informativ om det är så att den kortare contigen innehåller överlappningar till relevanta contiger som den längre contigen saknar överlappningar till. Detta borde dock inte vara fallet i de intressanta delarna av DNA-t med hög komplexitet. En hypotes som skulle tala för att ta bort dessa observationer är att de är felaktiga matchningar av korta contiger med låg komplexitet matchat mot andra sekvenser med låg komplexitet. En enskild borttagning av dessa observationer innebär en stor minskning med 65 % till 22,4 miljoner `(22399179)` observationer. Detta kan göras med `awk` genom en villkorssats för observationer enligt illustrationen ovan.
 
-#### Fler-överlappande contiger
+#### Återkommande par av contiger
+I datasetet så förekommer det att två contiger samtidigt förekommer i flera observationer, dvs de har inte ett unikt par av contiger. Det är inte rimligt och i dessafall så kan högst en observation vara korrekt, och det är möjligt att någon av dessa observationer är det. Möjliga lösningar på detta skulle kunna vara att man behåller den observation som har som högst andel gemensamma positioner, eller att man hanterar detta med algoritmer den senare analysen av graferna. Det är dock möjligt att contiger som matchar på flera ställen gör det för att de har låg komplexitet, vilket skulle vara ett argument för att ta bort dem. I datasetet så är det `1016616` observationer och de kan tas bort med [`uniq`](http://www.thegeekstuff.com/2013/05/uniq-command-examples/).
 
+#### Antal matchningar av contiger
+-Contiger som matchar ofta har låg komplexitet och motsatt? Grafer? Histogram? Före och efter rensning ovan?
+
+#### Längd på contiger
+-Contiger som är långa har fler matchningar? Grafer? Histogram? Före och efter rensning ovan?
 
 # Slask
 
 I en graf kan ett snitt betraktas som en kant mellan två sekvenser som då utgör hörn, där kanten innebär att de har en relation.
-
 
 I exemplet
 
