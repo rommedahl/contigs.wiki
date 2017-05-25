@@ -14,7 +14,7 @@ Slutligen diskuterade vi hur vi ska samarbeta på bästa sätt, på plats och vi
 
 Vi diskuterar olika sätt att filtrera datamängden. Magnus och jag fokuserar på att först sortera data efterhur många overlap som finns för en contig. Vår hypotes är att contiger med väldigt många overlap är ointressanta och att vi vill bevara contiger med få overlap. 
 
-    cat overlaps.m4 | uniq | awk '{OFS="n"};{print $1,$2}' | sort | uniq -c | sort -nr | awk 'print{ $1"    "$2}' > overlaps.freq.txt
+    cat overlaps.m4 | uniq | awk '{OFS="n"};{print $1,$2}' | sort | uniq -c | sort -nr | awk '{print $1"    "$2}' > overlaps.freq.txt
     
 Vi funderar på hur vi kan visualisera den data vi får. Kan vi minska dataunderlaget på ett rimligt sätt?
 
