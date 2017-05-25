@@ -17,10 +17,25 @@ An idea for gameplan is:
 
 ### 25th of May, 2017
 
-Dear notebook, sorry if the vocabulary used below to describe the problem is insufficient and wrong
+Dear notebook, sorry if the vocabulary used below to describe the problem is insufficient and wrong. I am not a biologist.
 
 Yesterday I thought some more about the graph representation and how to use it. Finding the end vertices  of the diameter of a component graph will perhaps give us the longest "stair of contigs", bound by overlaps, but it will give us the stair with the most contigs in it, which I guess isn't optimal. One thing we can do to resolve this is to use some algorithm to find the shortest path between the end-vertices of the diameter, giving us the simplest stair.
 
 But, a major problem, I think, is that the contigs containing the endpairs of the chromosome are likely to contain some percentage of monotone sequences, elongating  the stair into uninteresting sequences.
 
 Filtering might lose information about the number of overlaps. It is worth considering whether we can use this information before filtering, perhaps through some rough cluster analysis or similar.
+
+
+#### second update
+
+I created a python script for generating histograms from an overlapdata in bokeh:
+
+https://ibb.co/fVdYDF
+https://ibb.co/egm9na
+https://ibb.co/cYxh7a
+
+![](https://ibb.co/fVdYDF)
+![](https://ibb.co/egm9na)
+![d](https://ibb.co/cYxh7a)
+
+
