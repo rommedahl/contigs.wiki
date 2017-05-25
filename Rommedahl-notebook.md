@@ -5,21 +5,24 @@
 -Invited group-members and Lars
 -Set up a basic folder structure
 
-Data efter körning av dataDanalysis på orginaldata
+**Data efter körning av dataDanalysis på orginaldata**  
 64056772 rader  
 64042449 unika rader  
-63500106 unika rader kolumn 1 och 2
-63500106 unika overlaps kolumnt 1 och 2 (så det behöver inte göras någon kolumnvis sortering!) men samtidigt så påstår output att det finns 474462 dubletter bland de sorterade raderna? 
+63500106 unika rader kolumn 1 och 2  
+63500106 unika overlaps kolumnt 1 och 2 (så det behöver inte göras någon kolumnvis sortering!) men samtidigt så påstår output att det finns 474462 dubletter bland de sorterade raderna? Bör undersökas.  
 11393435 unika contig ID  
 41652839 Subset kanter  
 29682269 Felmatchande längder
 
 Top fem kontiger i antal överlappningar
-fp.3.Luci_19F02.ctg.ctg7180000494456 4361
-fp.3.Luci_15D10.ctg.ctg7180000256270 4073
-fp.3.Luci_22H12.ctg.ctg7180000135592 3820
-fp.3.Luci_11E01.ctg.ctg7180000125847 3543
-fp.3.Luci_62K05.ctg.ctg7180000228575 3247
+```
+fp.3.Luci_19F02.ctg.ctg7180000494456 4361  
+fp.3.Luci_15D10.ctg.ctg7180000256270 4073  
+fp.3.Luci_22H12.ctg.ctg7180000135592 3820  
+fp.3.Luci_11E01.ctg.ctg7180000125847 3543  
+fp.3.Luci_62K05.ctg.ctg7180000228575 3247  
+
+```
 
 1381879 kontiger överlappar bara en gång
 
