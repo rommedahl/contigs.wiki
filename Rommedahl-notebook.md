@@ -1,4 +1,4 @@
-# contigs -- Marcus Rommedahl
+# contigs - Marcus Rommedahl
 
 ## Grundobservationen - kopplingen mellan två DNA-sekvenser
 Vid en kartläggning av gener av norsk björk så kan inte en hel DNA-kedja läsas i ett stycke. När den extraheras så kan den enbart läsas i slumpmässigt sönderdelade remsor som kallas för contiger. Därför måste ett stort antal contiger från flera DNA-kedjor pusslas ihop till längre sekvenser för att sedan med olika tekniker matchas mot de gener som de kodar för.
@@ -11,8 +11,17 @@ För att pussla ihop data så har först enskilda contiger matchats mot varandra
 > id1 :  [~~{S1~~~E1}    |L1|%.f
 > id2 :     {S2~~~E2}~~] |L2|/Rx
 > ```
-> I den första raden är id1 en kod för identiteten för den första contigen. S1 och E1 är den första positionen och sista positionen i den första contigen som är gemensam med den andra contigen, som markeras med { } paranteser. Positioner räknas från 0. L1 är längden för den första sekvensen. %.f anger andelen positioner i snittet som överensstämmer mellan contigerna.
-I den andra raden så är S2, E2 och L2 mått för den andra contigen som motsvarar dem i den första contigen. Rx är ett värde på i vilken riktning som den andra contigen har matchats mot den första contigen. Om man tänker sig en referensriktning för den DNA-kedja som ska kartläggas, så vet man *inte* vid läsning och registrering contigerna om det sker i referensriktningen eller ej. Så därför testas contigerna för matchning emellan i båda riktningarna och det sker då genom att den andra contigen läses i både framåt och bakåt relativt hur den registrerades. Om matchningen sker i inläsningsriktningen så kodas det med en 0, annars med 1.
+> I den första raden är id1 en kod för identiteten för den första contigen. S1 och E1 är den första positionen och sista positionen i den första contigen som är gemensam med den andra contigen, som markeras med { } parenteser. Positioner räknas från 0. L1 är längden för den första sekvensen. %.f anger andelen positioner i snittet som överensstämmer mellan två contiger.
+I den andra raden så är S2, E2 och L2 mått för den andra contigen som motsvarar dem i den första contigen. Rx är ett värde på i vilken riktning som den andra contigen har matchats mot den första contigen. Om man tänker sig en referensriktning för den DNA-kedja som ska kartläggas, så vet man *inte* vid läsning och registrering av en contig om det sker i referensriktningen eller ej. Så därför testas contiger för matchning emellan i båda riktningarna och det sker då genom att den andra contigen läses i både framåt och bakåt relativt hur den registrerades. Om matchningen sker i inläsningsriktningen så kodas det med en 0, annars med 1.
+
+## Egenskaper och problem med data
+För genomföra uppgiften så måste data rensas innan den faktiska analysen av olika contiger och deras kopplingar till varandra analyseras. Det ursprungliga datasetet är på 64,1 miljoner rader så en reducering är också önskad för att göra analysen hanterlig. Mycket av detta sker med UNIX-verktyg.
+
+### Icke destruktiv rensning
+Allra först så kan en icke destruktiv rensning göras. Vid en granskning så visar det sig t.ex. att vissa rader upprepas med exakt samma data, vilket kan tas bort utan att reducera mängden information. Detta görs enkelt med programmet `uniq`.
+Det finns fler rader som innehåller samma information men, då utan att raderna är identiska. Det sker om två observationer för samma överlappning görs men där ordningen dem emellan är spegelvänd.
+Detta kan korrigeras genom att ordningen på kolumnerna i raderna standardiseras med `awk`. Därefter sorteras data med `sort` för att till sist reduceras med `uniq`. Denna operation tar en del tid i och med sorteringen.
+
 
 **Tankar kring egenskaper hos data**
 
