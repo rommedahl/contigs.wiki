@@ -85,16 +85,19 @@ fp.3.Luci_62K05.ctg.ctg7180000228575 3247
 
 ## Daganteckningar
 
-**2017-05-18**
+**2017-05-18**  
 -Started up GitHub repository
 -Invited group-members and Lars
 -Set up a basic folder structure
 -Började skriva om data för egen förståelse
 
-**2017-05-23**
+**2017-05-23**  
 Skrev bash-script för att undersöka, städa och reducera data.
 
-**2017-05-24**
+**2017-05-24**  
 Fortsatte med scriptet, lade till funktionalitet och generaliserade det.
 
-**2017-05-25**
+**2017-05-25**  
+Samtalade med gruppen om olika strategier för hantering av data relativt analys.
+Fortsatte att skriva på beskrivning av problemet samt förde in de tekniker som ännu använts för att hantera data. Förhoppningsvis kan jag imorgon förbättra de script som används för detta innan vi vi möts.
+Lade till ytterligare några metoder om hur man kan hantera data. Saknas ännu bra sammanfattning av längd och matchningsförekomster.
