@@ -12,7 +12,7 @@ Slutligen diskuterade vi hur vi ska samarbeta på bästa sätt, på plats och vi
 
 ### 25.5
 
-Vi diskuterar olika sätt att filtrera datamängden. Magnus och jag fokuserar på att först sortera data efterhur många overlap som finns för en contig. Vår hypotes är att contiger med väldigt många overlap är ointressanta och att vi vill bevara contiger med få overlap. 
+Vi diskuterar olika sätt att filtrera datamängden. Magnus och jag fokuserar på att först sortera data efter hur många overlap som finns för en contig. Vår hypotes är att contiger med väldigt många overlap är ointressanta och att vi vill bevara contiger med få overlap. 
 
     cat overlaps.m4 | uniq | awk '{OFS="n"};{print $1,$2}' | sort | uniq -c | sort -nr | awk '{print $1"    "$2}' > overlaps.freq.txt
     
