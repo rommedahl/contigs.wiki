@@ -15,7 +15,7 @@ An idea for gameplan is:
 3. Find component graphs
 4. Only keep those vertices on the diameter of the graph and thusly create nice "stairs".
 
-###25th of May, 2017
+### 25th of May, 2017
 
 Dear notebook, sorry if the vocabulary used below to describe the problem is insufficient and wrong
 
