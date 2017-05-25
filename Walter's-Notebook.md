@@ -8,3 +8,13 @@ Vi kom fram till att vi vill försöka hitta de områden som innehåller kromoso
 Vi funderar på hur lösningar eventuellt kan se ut. Vi diskuterade grafer som representerar delproblem och om det är möjligt att rensa ut alla onödiga contigs så att vi kan representera hela genomet med contiger som endast har ett överlapp i var ände. 
 
 Slutligen diskuterade vi hur vi ska samarbeta på bästa sätt, på plats och via github.
+
+
+25.5
+
+Vi diskuterar olika sätt att filtrera datamängden. Magnus och jag fokuserar på att först sortera data efterhur många overlap som finns för en contig. Vår hypotes är att contiger med väldigt många overlap är ointressanta och att vi vill bevara contiger med få overlap. 
+
+    cat overlaps.m4 | uniq | awk '{OFS="n"};{print $1,$2}' | sort | uniq -c | sort -nr | 
+    awk 'print{ $1"    "$2}' > overlaps.freq.txt
+
+
