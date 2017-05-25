@@ -34,8 +34,8 @@ https://ibb.co/fVdYDF
 https://ibb.co/egm9na
 https://ibb.co/cYxh7a
 
-![](https://ibb.co/fVdYDF)
-![](https://ibb.co/egm9na)
-![d](https://ibb.co/cYxh7a)
+![contigs with below 20 overlaps](https://image.ibb.co/fywmYF/below_20.png)
+![over 100](https://image.ibb.co/fznh7a/over_100.png)
+![the whole shebang](https://image.ibb.co/gtZjLv/bokeh_plot.png)
 
 
