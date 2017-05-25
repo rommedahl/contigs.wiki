@@ -42,4 +42,4 @@ If we filter all contigs with overlaps > 20 we lose 8 percent of contigs.
 
 #### third update
 
-I have created a graph class with bfs capable of importing graphs from the data. Seems to be working nicely.
+I have created a graph class with bfs capable of importing graphs from the data. Seems to be working nicely. Needs testing and some additional functionality.
