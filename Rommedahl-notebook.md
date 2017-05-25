@@ -17,23 +17,35 @@ I den andra raden så är S2, E2 och L2 mått för den andra contigen som motsva
 ## Egenskaper och problem med data
 För genomföra uppgiften så måste data rensas innan den faktiska analysen av olika contiger och deras kopplingar till varandra analyseras. Det ursprungliga datasetet är på 64,1 miljoner rader så en reducering är också önskad för att göra analysen hanterlig. Mycket av detta sker med UNIX-verktyg.
 
-### Icke destruktiv rensning
-Allra först så kan en icke destruktiv rensning göras. Vid en granskning så visar det sig t.ex. att vissa rader upprepas med exakt samma data, vilket kan tas bort utan att reducera mängden information. Detta görs enkelt med programmet `uniq`.
+### Icke destruktiv datareducering
+Allra först så kan en icke destruktiv rensning göras. Vid en granskning så visar det sig t.ex. att vissa rader upprepas med exakt samma data, vilka kan tas bort utan att reducera mängden information. Detta görs enkelt med programmet `uniq`, detta ger en beskedlig minskning av data med 14 tusen observationer.
 Det finns fler rader som innehåller samma information men, då utan att raderna är identiska. Det sker om två observationer för samma överlappning görs men där ordningen dem emellan är spegelvänd.
-Detta kan korrigeras genom att ordningen på kolumnerna i raderna standardiseras med `awk`. Därefter sorteras data med `sort` för att till sist reduceras med `uniq`. Denna operation tar en del tid i och med sorteringen.
+Detta kan korrigeras genom att ordningen på kolumnerna i raderna standardiseras med `awk`. Därefter sorteras data med `sort` för att till sist reduceras med `uniq`. Detta ger ingen större minskning, men helt unika dataobservationer.
+Efter den icke destruktiva datareduceringen så innehåller datasetet `64042260` observationer.
+
+### Ytterligare datareducering
+Ytterligare reducering av data sker utifrån datas beskaffenhet är till syfte att ta bort onödig och överflödig information för att minska datamängden och förenkla senare dataanalys. Nedan presenteras var för sig ett antal koncept och idéer om hur detta kan göras, och sedan följer en diskussion om hur och i vilken ordning det bäst genomförs.
+
+#### Helt överlappade contiger
+Om man undersöker data så finner man ett stort antal överlappningar där den ena mindre contigen helt ryms inom sekvensen hos den andra.
+
+> **Illustration av hur en contig helt överlappar en annan contig** 
+> ```
+> C1 :  [~~{4~~~~10}~~] |12|%.f
+> C2 :     {0~~~~~6}    | 6|/Rx
+> ```
+> Som det kan ses i den undre contigen så börjar överlappningen på position 0, och slutpositionen är den samma som längden.
+
+Detta innebär att den kortare contigen inte tillför något data som inte den längre contigen redan innehåller. Utifrån det resonemanget så kan denna observation kastas. Den skulle dock kunna vara informativ om det är så att den kortare contigen innehåller överlappningar till relevanta contiger som den längre contigen saknar överlappningar till. Detta borde dock inte vara fallet i de intressanta delarna av DNA-t med hög komplexitet. Det borde också vara så att många observationer där felaktiga matchningar gjorts är då korta contiger med låg komplexitet matchat mot andra sekvenser med låg komplexitet. Dessa överlappningar försvinner om dessa observationer tas bort.
+
+#### Fler-överlappande contiger
 
 
-**Tankar kring egenskaper hos data**
+# Slask
 
 I en graf kan ett snitt betraktas som en kant mellan två sekvenser som då utgör hörn, där kanten innebär att de har en relation.
 
-De relativa start och slutpositionerna är intressanta. Dessa kan ses som ett argument till kanten.
-Om t.ex. den ena sekvensen har sin början och slut inom den andra sekvensen så är den en delmängd.
 
-```
-id1 :  [~~{4~~~~10}~~] |10|%.f
-id2 :     {0~~~~~6}    | 6|/Rx
-```
 I exemplet
 
 Andelen matchande positioner i snittet skulle kunna ses som ett avstånd, eller för att välja snitt när två stycken är i konflikt.
