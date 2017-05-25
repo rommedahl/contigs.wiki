@@ -15,10 +15,12 @@ Slutligen diskuterade vi hur vi ska samarbeta på bästa sätt, på plats och vi
 Vi diskuterar olika sätt att filtrera datamängden. Magnus och jag fokuserar på att först sortera data efter hur många overlap som finns för en contig. Vår hypotes är att contiger med väldigt många overlap är ointressanta och att vi vill bevara contiger med få overlap. 
 
     cat overlaps.m4 | uniq | awk '{OFS="n"};{print $1,$2}' | sort | uniq -c | sort -nr | awk '{print $1"    "$2}' > overlaps.freq.txt
-    
+
 Vi funderar på hur vi kan visualisera den data vi får. Kan vi minska dataunderlaget på ett rimligt sätt?
 
 https://stats.stackexchange.com/questions/7415/how-to-make-representative-sample-set-from-a-large-overall-dataset
+
+När vi anlyserade utdatan visade sig att antalet overlaps per kontig var väldigt starkt koncentrerat runt ett och de flesta val av tröskelvärde för bortrensning av kontiger med många overlaps filtrerar bort väldigt få kontiger. Från dett kom vi fram till att detta inte var en särskilt effektiv metod.
 
 Googlat lite allmänt på hur man kan hantera contigs. I allmänhet verkar bortsortering av korta kontiger vara bra. 
 
