@@ -16,5 +16,6 @@ Vi diskuterar olika s채tt att filtrera datam채ngden. Magnus och jag fokuserar p�
 
     cat overlaps.m4 | uniq | awk '{OFS="n"};{print $1,$2}' | sort | uniq -c | sort -nr | awk 'print{ $1"    "$2}' > overlaps.freq.txt
     
+Vi funderar p책 hur vi kan visualisera den data vi f책r. Kan vi minska dataunderlaget p책 ett rimligt s채tt?
 
-
+https://en.wikipedia.org/wiki/Stratified_sampling
