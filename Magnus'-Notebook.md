@@ -38,5 +38,8 @@ https://ibb.co/cYxh7a
 ![over 100](https://image.ibb.co/fznh7a/over_100.png)
 ![the whole shebang](https://image.ibb.co/gtZjLv/bokeh_plot.png)
 
-
 If we filter all contigs with overlaps > 20 we lose 8 percent of contigs.
+
+#### third update
+
+I have created a graph class with bfs capable of importing graphs from the data. Seems to be working nicely.
