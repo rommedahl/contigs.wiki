@@ -1,3 +1,17 @@
 Inlägg 1
 Datum: 24/5 2017
+
 Idag klonade jag repon och satte mig in projektets problem. Vi hade ett gruppmöte där vi diskuterade data och problemformuleringar. Det viktigaste vi kom fram till var att vi kunde reducera data med de DNA-segment som helt innehölls i ett annat (givet antagande om att vi har data på alla matchningar). Vi kom även fram till att vi genom en grafstuktur kunde dela upp DNA-segmenten i grupper genom att bilda delgrafer med bfs. 
+
+
+Inlägg 2
+Datum: 2017-05-25
+
+Idag kom vi fram till två huvudspår för den initiala datareduktionen.
+
+Spår A: Ta bort alla rader där en contig helt innehåller den andra.
+
+Spår B: Ta bort rader som innehåller contigs med många överlapp.
+
+Det var oklart om man skulle använda båda spåren och i så fall vilken som skulle komma först. Vi gick vidare med att testa båda på orginaldata. Jag jobbade främst på spår A. Efter uteslutandet av helt inneslutna contigs och identiska rader, var antalet rader som återstod: 22399179 vilket innebar en reduktion på cirka två tredjedelar. 
+I Spår B kom man fram till att fördelningen för antalet överlapp per contig var skev (likt en expo-fördelning). Sannolikhetsmassan var koncentrerad kring 3-5 överlapp.  
