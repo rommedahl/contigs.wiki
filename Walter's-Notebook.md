@@ -18,4 +18,4 @@ Vi diskuterar olika s채tt att filtrera datam채ngden. Magnus och jag fokuserar p�
     
 Vi funderar p책 hur vi kan visualisera den data vi f책r. Kan vi minska dataunderlaget p책 ett rimligt s채tt?
 
-https://en.wikipedia.org/wiki/Stratified_sampling
+https://stats.stackexchange.com/questions/7415/how-to-make-representative-sample-set-from-a-large-overall-dataset
