@@ -39,3 +39,4 @@ https://ibb.co/cYxh7a
 ![the whole shebang](https://image.ibb.co/gtZjLv/bokeh_plot.png)
 
 
+If we filter all contigs with overlaps > 20 we lose 8 percent of contigs.
