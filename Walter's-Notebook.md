@@ -1,4 +1,4 @@
-24.5
+## 24.5
 
 Sätter mig in i problemet, läser om textsökning
 Diskuterar problemet med gruppen. Skapar en datafil med 10 000 rader för att vi ska kunna testa idéer på en mindre datamängd. Börjar använda git. 
@@ -10,7 +10,7 @@ Vi funderar på hur lösningar eventuellt kan se ut. Vi diskuterade grafer som r
 Slutligen diskuterade vi hur vi ska samarbeta på bästa sätt, på plats och via github.
 
 
-25.5
+## 25.5
 
 Vi diskuterar olika sätt att filtrera datamängden. Magnus och jag fokuserar på att först sortera data efterhur många overlap som finns för en contig. Vår hypotes är att contiger med väldigt många overlap är ointressanta och att vi vill bevara contiger med få overlap. 
 
@@ -19,3 +19,7 @@ Vi diskuterar olika sätt att filtrera datamängden. Magnus och jag fokuserar p�
 Vi funderar på hur vi kan visualisera den data vi får. Kan vi minska dataunderlaget på ett rimligt sätt?
 
 https://stats.stackexchange.com/questions/7415/how-to-make-representative-sample-set-from-a-large-overall-dataset
+
+Googlat lite allmänt på hur man kan hantera contigs. I allmänhet verkar bortsortering av korta kontiger vara bra. 
+
+ 
