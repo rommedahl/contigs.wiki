@@ -26,3 +26,6 @@ Googlat lite allmänt på hur man kan hantera contigs. I allmänhet verkar borts
 
 
     cat contigs/data/sample.m4 | awk '{print $8" "$1"\n"$12" "$2}' | sort -n | uniq | awk '{print $1"    "$2}' > contiglengths.txt
+
+
+Lyckades till slut skapa en fil med alla kontiger och deras längd
