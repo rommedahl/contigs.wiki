@@ -15,3 +15,10 @@ An idea for gameplan is:
 3. Find component graphs
 4. Only keep those vertices on the diameter of the graph and thusly create nice "stairs".
 
+###25th of May, 2017
+
+Dear notebook, sorry if the vocabulary used below to describe the problem is insufficient and wrong
+
+Yesterday I thought some more about the graph representation and how to use it. Finding the end vertices  of the diameter of a component graph will perhaps give us the longest "stair of contigs", bound by overlaps, but it will give us the stair with the most contigs in it, which I guess isn't optimal. One thing we can do to resolve this is to use some algorithm to find the shortest path between the end-vertices of the diameter, giving us the simplest stair.
+
+But, a major problem, I think, is that the contigs containing the endpairs of the chromosome are likely to contain some percentage of monotone sequences, elongating  the chromosome into uninteresting sequences.
