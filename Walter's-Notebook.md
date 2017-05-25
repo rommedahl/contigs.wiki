@@ -24,4 +24,7 @@ När vi anlyserade utdatan visade sig att antalet overlaps per kontig var väldi
 
 Googlat lite allmänt på hur man kan hantera contigs. I allmänhet verkar bortsortering av korta kontiger vara bra. 
 
+
+    cat overlaps.m4 | uniq | python output_id_name.py | sort | uniq | awk '{print $1"    "$2}' > contiglengths.txt
+
  
