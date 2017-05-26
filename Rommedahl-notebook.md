@@ -56,6 +56,9 @@ I datasetet så förekommer det att två contiger samtidigt förekommer i flera 
 #### Längd på överlappningar och utskjutande del
 Det kan tänkas att överlappningar som är väldigt korta i större utsträckning skett p.g.a låg komplexitet. Långa contiger som har långa överlappningar borde vara det ideala.
 
+#### Längd på överlappningar och utskjutande del
+Missmatchningar i längden av det överlappade området mellan de två contigerna. Detta kan ske även vid en korrekt matchning, men vissa brott är på flera tusen bp. Kanske göra en rensning utifrån detta? 
+
 > **Mått på data**
 >
 > | N              	| Ursp. 	| Första 	| Andra 	|
