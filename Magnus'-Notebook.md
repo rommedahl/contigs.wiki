@@ -55,5 +55,9 @@ Working on pipeability of the two python scripts I have created so far. Usage:
 
     cat /path/to/file | python *scriptname* *arguments* -stdin
 
-Have refactored some code in both the graph_representation and in the connection_distribution script. Fixed stdin information reading in the histogram generator. Not sure if we want to pipe to the graph representation.
+Have refactored some code in both the graph_representation and in the connection_distribution script. Fixed stdin information reading in the histogram generator. Not sure if we want to pipe to the graph representation. 
+
+Now the graph representation python program have similar pipeability. I read through some bash scripts to understand how we filter data better. Personally I prefer have functionality bound to python scripts because of debuggability and testability and extensibility, but piping sure is concise.
+
+
 
