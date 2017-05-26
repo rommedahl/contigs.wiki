@@ -24,3 +24,5 @@ Fördelningen för antal överlapp efter datareduktion (Spår A).
 
 Inzoomad fördelning för antal överlapp efter datareduktion (Spår A)
 ![](https://image.ibb.co/gRGXsa/bokeh_plot_2.png)
+
+Som vi ser har dem flesta contigerna ett överlapp i vår reducerade data. Det skulle innebära att vi sannolikt kommer få många seperata kluster i vår grafreprsentation.
