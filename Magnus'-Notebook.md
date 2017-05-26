@@ -53,7 +53,7 @@ The graph class can now identify component graphs and which vertices that belong
 
 Working on pipeability of the two python scripts I have created so far. Usage:
 
-    python *scriptname* *arguments* -stdin
+    cat /path/to/file | python *scriptname* *arguments* -stdin
 
 Have refactored some code in both the graph_representation and in the connection_distribution script. Fixed stdin information reading in the histogram generator. Not sure if we want to pipe to the graph representation.
 
