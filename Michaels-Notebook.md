@@ -1,11 +1,12 @@
 **Inlägg 1**
 
-Datum: 24/5 2017
+Datum: 2017-05-24
 
 Idag klonade jag repon och satte mig in projektets problem. Vi hade ett gruppmöte där vi diskuterade data och problemformuleringar. Det viktigaste vi kom fram till var att vi kunde reducera data med de DNA-segment som helt innehölls i ett annat (givet antagande om att vi har data på alla matchningar). Vi kom även fram till att vi genom en grafstuktur kunde dela upp DNA-segmenten i grupper genom att bilda delgrafer med bfs. 
 
 
-Inlägg 2
+**Inlägg 2**
+
 Datum: 2017-05-25
 
 Idag kom vi fram till två huvudspår för den initiala datareduktionen.
@@ -17,7 +18,8 @@ Spår B: Ta bort rader som innehåller contigs med många överlapp.
 Det var oklart om man skulle använda båda spåren och i så fall vilken som skulle komma först. Vi gick vidare med att testa båda på orginaldata. Jag jobbade främst på spår A. Efter uteslutandet av helt inneslutna contigs och identiska rader, var antalet rader som återstod: 22399179 vilket innebar en reduktion på cirka två tredjedelar. 
 I Spår B kom man fram till att fördelningen för antalet överlapp per contig var skev (likt en expo-fördelning). Sannolikhetsmassan var koncentrerad kring 3-5 överlapp.
 
-Inlägg 3
+**Inlägg 3**
+
 Datum: 2017-05-26
 
 Fördelningen för antal överlapp efter datareduktion (Spår A).
@@ -27,3 +29,9 @@ Inzoomad fördelning för antal överlapp efter datareduktion (Spår A)
 ![](https://image.ibb.co/gRGXsa/bokeh_plot_2.png)
 
 Som vi ser har dem flesta contigerna ett överlapp i vår reducerade data. Det skulle innebära att vi sannolikt kommer få många seperata kluster i vår grafreprsentation.
+
+**Inlägg 4**
+
+Datum: 2017-05-27
+
+Testat att läsa in det reducerade data på 22399179 rader med pythonscriptet: graph_representation.py. Det tog cirka 16 min att skapa en graf. Frågan är om man behöver göra mer initial reduktion. Den initiala reduktionen av data görs i princip endast för att bf-sökningarna och "klusteringen" ska var genomförbara. Den slutliga outputen kommer bestå av flera filer (kluster) som innehåller de matchningar som ligger på den kortaste vägen mellan ändpunkterna.   
