@@ -43,3 +43,11 @@ If we filter all contigs with overlaps > 20 we lose 8 percent of contigs.
 #### third update
 
 I have created a graph class with bfs capable of importing graphs from the data. Seems to be working nicely. Needs testing and some additional functionality.
+
+### 26 Maj, 2017
+
+#### update 4
+
+Working on pipeability of the two python scripts I have created so far. Usage: python *scriptname* *arguments* -stdin
+
+Working on establishing tests the graph class with functionality.
