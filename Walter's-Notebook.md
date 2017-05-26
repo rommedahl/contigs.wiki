@@ -1,4 +1,4 @@
-### 24.5
+![](https://imgur.com/a/kYnGZ)### 24.5
 
 Sätter mig in i problemet, läser om textsökning
 Diskuterar problemet med gruppen. Skapar en datafil med 10 000 rader för att vi ska kunna testa idéer på en mindre datamängd. Börjar använda git. 
