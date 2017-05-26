@@ -53,6 +53,16 @@ I datasetet så förekommer det att två contiger samtidigt förekommer i flera 
 #### Längd på contiger
 -Contiger som är långa har fler matchningar? Grafer? Histogram? Före och efter rensning ovan?
 
+> **Mått på data**
+>
+> | N              	| Ursp. 	| Första 	| Andra 	|
+> |----------------	|:-----:	|:------:	|:-----:	|
+> | Observationer  	|  64 M 	|  22 M  	|       	|
+> | Contiger       	|  11 M 	|   8 M  	|       	|
+> | Mesta contig   	| 4,4 k 	|   747  	|       	|
+> | Längsta contig 	|  23 k 	|  23 k  	|       	|
+> | Total längd    	|  70 G 	|  61 G  	|       	|
+
 # Slask
 
 I en graf kan ett snitt betraktas som en kant mellan två sekvenser som då utgör hörn, där kanten innebär att de har en relation.
