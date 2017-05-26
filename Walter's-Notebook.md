@@ -48,4 +48,11 @@ Här kan vi se hur långa kontigerna är. Det verkar som att korta kontiger reda
 
 Vi kan beskriva datan som en graf där varje contig är ett hörn och ett overlap representerar en kant. På så vis kan vi hitta sammanhängande datamängder, eller delgrafer. I dess delgrafer är vi nyfikna på att rensa bort överflödig information. 
 
-Magnus och jag börjar skriva tester för grafstrukturen samt diskutera hur vi ska använda den på vår data. Idén är att ska kanter mellen två contigs om de har ett overlap, sedan hitta diametern på de grafer som skapas och filtrera bort alla noder utom de som finns på den stig som diametern representerar. Tanken är då att vi ska få en sammanhängande serie contiger och filtrerade bort onödig overlaps. Jag undrar mest över vad som händer när contigerna har riktning, på vilket vis bör vi ta fasta på detta i våra algoritmer och hur viktigt är det?
+Magnus och jag börjar skriva tester för grafstrukturen samt diskutera hur vi ska använda den på vår data. Idén är att ska kanter mellen två contigs om de har ett overlap, sedan hitta diametern på de grafer som skapas och filtrera bort alla noder utom de som finns på den stig som diametern representerar. Tanken är då att vi ska få en sammanhängande serie contiger och filtrerade bort onödiga overlaps. Jag undrar mest över vad som händer när contigerna har riktning, på vilket vis bör vi ta fasta på detta i våra algoritmer och hur viktigt är det?
+
+För att hitta denna stig kan vi använda en implementation av BFS där varje nod håller reda på sin förälder - eller den nod varifrån den upptäcktes.
+
+
+
+
+
