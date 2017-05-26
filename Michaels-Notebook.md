@@ -14,4 +14,9 @@ Spår A: Ta bort alla rader där en contig helt innehåller den andra.
 Spår B: Ta bort rader som innehåller contigs med många överlapp.
 
 Det var oklart om man skulle använda båda spåren och i så fall vilken som skulle komma först. Vi gick vidare med att testa båda på orginaldata. Jag jobbade främst på spår A. Efter uteslutandet av helt inneslutna contigs och identiska rader, var antalet rader som återstod: 22399179 vilket innebar en reduktion på cirka två tredjedelar. 
-I Spår B kom man fram till att fördelningen för antalet överlapp per contig var skev (likt en expo-fördelning). Sannolikhetsmassan var koncentrerad kring 3-5 överlapp.  
+I Spår B kom man fram till att fördelningen för antalet överlapp per contig var skev (likt en expo-fördelning). Sannolikhetsmassan var koncentrerad kring 3-5 överlapp.
+
+Inlägg 3
+Datum: 2017-05-26
+
+Fördelningen för antal överlapp efter datareduktion (Spår A)
