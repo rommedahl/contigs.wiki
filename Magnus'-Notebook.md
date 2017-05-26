@@ -48,8 +48,12 @@ I have created a graph class with bfs capable of importing graphs from the data.
 
 #### 1st update
 
-Working on pipeability of the two python scripts I have created so far. Usage: 
+
+The graph class can now identify component graphs and which vertices that belong to each component. I read up on pytest hand have written a test for the vertex.add_neighbour() function. Walter is also writing tests for pytest.
+
+Working on pipeability of the two python scripts I have created so far. Usage:
 
     python *scriptname* *arguments* -stdin
 
-Working on establishing tests the graph class with functionality.
+Have refactored some code in both the graph_representation and in the connection_distribution script. Fixed stdin information reading in the histogram generator. Not sure if we want to pipe to the graph representation.
+
