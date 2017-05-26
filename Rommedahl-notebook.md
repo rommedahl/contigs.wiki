@@ -53,6 +53,9 @@ I datasetet så förekommer det att två contiger samtidigt förekommer i flera 
 #### Längd på contiger
 -Contiger som är långa har fler matchningar? Grafer? Histogram? Före och efter rensning ovan?
 
+#### Längd på överlappningar och utskjutande del
+Det kan tänkas att överlappningar som är väldigt korta i större utsträckning skett p.g.a låg komplexitet. Långa contiger som har långa överlappningar borde vara det ideala.
+
 > **Mått på data**
 >
 > | N              	| Ursp. 	| Första 	| Andra 	|
