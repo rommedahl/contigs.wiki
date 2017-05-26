@@ -46,7 +46,7 @@ I have created a graph class with bfs capable of importing graphs from the data.
 
 ### 26 Maj, 2017
 
-#### update 4
+#### 1st update
 
 Working on pipeability of the two python scripts I have created so far. Usage: python *scriptname* *arguments* -stdin
 
