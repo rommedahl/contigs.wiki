@@ -1,4 +1,4 @@
-### 24.5
+## 24.5
 
 Sätter mig in i problemet, läser om textsökning
 Diskuterar problemet med gruppen. Skapar en datafil med 10 000 rader för att vi ska kunna testa idéer på en mindre datamängd. Börjar använda git. 
@@ -10,7 +10,7 @@ Vi funderar på hur lösningar eventuellt kan se ut. Vi diskuterade grafer som r
 Slutligen diskuterade vi hur vi ska samarbeta på bästa sätt, på plats och via github.
 
 
-### 25.5
+## 25.5
 
 Vi diskuterar olika sätt att filtrera datamängden. Magnus och jag fokuserar på att först sortera data efter hur många overlap som finns för en contig. Vår hypotes är att contiger med väldigt många overlap är ointressanta och att vi vill bevara contiger med få overlap. 
 
@@ -30,7 +30,7 @@ Googlat lite allmänt på hur man kan hantera contigs. I allmänhet verkar borts
 
 Lyckades till slut skapa en fil med alla kontiger och deras längd
 
-### 26.5
+## 26.5
 ![](https://i.imgur.com/m4Ss7iJ.png)
 
 
@@ -40,4 +40,9 @@ Här kan vi se hur långa kontigerna är. Det verkar som att korta kontiger reda
 
 ![](https://i.imgur.com/Hu9D35H.png)
 
-Magnus och jag börjar skriva tester för grafstrukturen samt diskutera hur vi ska använda den på vår data. Idén är att ska kanter mellen två contigs om de har ett overlap, sedan hitta diametern på de grafer som skapas och filtrera bort alla noder utom de som finns på den stig som diametern representerar.
+
+### Matematisk beskrivning av problemet
+
+Vi kan beskriva datan som en graf där varje contig är ett hörn och ett overlap representerar en kant. På så vis kan vi hitta sammanhängande datamängder, eller delgrafer. I dess delgrafer är vi nyfikna på att rensa bort överflödig information. 
+
+Magnus och jag börjar skriva tester för grafstrukturen samt diskutera hur vi ska använda den på vår data. Idén är att ska kanter mellen två contigs om de har ett overlap, sedan hitta diametern på de grafer som skapas och filtrera bort alla noder utom de som finns på den stig som diametern representerar. Tanken är då att vi ska få en sammanhängande serie contiger och filtrerade bort onödig overlaps. Jag undrar mest över vad som händer när contigerna är registrerade
