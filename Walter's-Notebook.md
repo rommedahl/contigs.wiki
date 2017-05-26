@@ -1,4 +1,4 @@
-![](https://imgur.com/a/kYnGZ)### 24.5
+### 24.5
 
 Sätter mig in i problemet, läser om textsökning
 Diskuterar problemet med gruppen. Skapar en datafil med 10 000 rader för att vi ska kunna testa idéer på en mindre datamängd. Börjar använda git. 
@@ -35,3 +35,5 @@ Lyckades till slut skapa en fil med alla kontiger och deras längd
 
 
 Här kan vi se hur långa kontigerna är. Det verkar som att korta kontiger redan är bortsorterade
+
+Magnus och jag börjar skriva tester för grafstrukturen samt diskutera hur vi ska använda den på vår data
