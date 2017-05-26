@@ -43,6 +43,8 @@ Här kan vi se hur långa kontigerna är. Det verkar som att korta kontiger reda
 
 ![](https://i.imgur.com/Hu9D35H.png)
 
+Här ser vi att korta kontiger har sorterats bort i hög grad av de bash-script vi använt för att sortera datan.
+
 
 ### Matematisk beskrivning av problemet
 
