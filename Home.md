@@ -21,3 +21,8 @@ Två saker vi funderade på är huruvida storleken på en delgraf säger något 
 Nästa steg är att börja försöka mata in data i graferna för att lista ut hur våra datastrukturer hanterar stora mängder data. Vi vill också veta hur eventuella delgrafer ser ut, hur stora/små är de, hur många, allt som kan ge underlag för vidare analys. 
 
 Vi tänker också titta igenom kurslitteraturen för att hitta ledtrådar till hur vi kan bäst använda grafer. 
+
+### Random punkter att tänka på / göra
+
+1. Alla gruppmedlemmar bör göra lite av varje.
+2. Vi skulle kunna läsa igenom kapitlena om grafer i MIT boken för inspiration etc
