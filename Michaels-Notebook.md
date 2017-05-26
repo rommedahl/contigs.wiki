@@ -21,3 +21,6 @@ Datum: 2017-05-26
 
 Fördelningen för antal överlapp efter datareduktion (Spår A).
 ![](https://image.ibb.co/iA75Ca/bokeh_plot.png)
+
+Inzoomad fördelning för antal överlapp efter datareduktion (Spår A)
+![](https://image.ibb.co/gRGXsa/bokeh_plot_2.png)
