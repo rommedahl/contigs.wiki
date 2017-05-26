@@ -34,6 +34,10 @@ Lyckades till slut skapa en fil med alla kontiger och deras längd
 ![](https://i.imgur.com/m4Ss7iJ.png)
 
 
-Här kan vi se hur långa kontigerna är. Det verkar som att korta kontiger redan är bortsorterade
+Här kan vi se hur långa kontigerna är. Det verkar som att korta kontiger redan är bortsorterade. Jag provar att titta på samma information utifrån den redan filtrerade datan
+
+![](https://i.imgur.com/ZLYzE3v.png)
+
+![](https://i.imgur.com/Hu9D35H.png)
 
 Magnus och jag börjar skriva tester för grafstrukturen samt diskutera hur vi ska använda den på vår data. Idén är att ska kanter mellen två contigs om de har ett overlap, sedan hitta diametern på de grafer som skapas och filtrera bort alla noder utom de som finns på den stig som diametern representerar.
