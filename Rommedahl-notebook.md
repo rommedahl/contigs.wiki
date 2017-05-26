@@ -61,6 +61,7 @@ I datasetet så förekommer det att två contiger samtidigt förekommer i flera 
 > | Contiger       	|  11 M 	|   8 M  	|       	|
 > | Mesta contig   	| 4,4 k 	|   747  	|       	|
 > | Längsta contig 	|  23 k 	|  23 k  	|       	|
+> | Kortaste contig    	|  950 		|  968  	|       	|
 > | Total längd    	|  70 G 	|  61 G  	|       	|
 
 # Slask
