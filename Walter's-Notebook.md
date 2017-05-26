@@ -31,4 +31,4 @@ Googlat lite allmänt på hur man kan hantera contigs. I allmänhet verkar borts
 Lyckades till slut skapa en fil med alla kontiger och deras längd
 
 ### 26.5
-![](https://imgur.com/a/kYnGZ)
+![](http://imgur.com/a/kYnGZ)
