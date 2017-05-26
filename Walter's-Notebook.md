@@ -29,3 +29,6 @@ Googlat lite allmänt på hur man kan hantera contigs. I allmänhet verkar borts
 
 
 Lyckades till slut skapa en fil med alla kontiger och deras längd
+
+### 26.5
+![Distrubution of contig lengths](file:///Users/walter/contigs/bin/connection_distribution.html)
