@@ -121,3 +121,6 @@ Fortsatte med scriptet, lade till funktionalitet och generaliserade det.
 Samtalade med gruppen om olika strategier för hantering av data relativt analys.
 Fortsatte att skriva på beskrivning av problemet samt förde in de tekniker som ännu använts för att hantera data. Förhoppningsvis kan jag imorgon förbättra de script som används för detta innan vi vi möts.
 Lade till ytterligare några metoder om hur man kan hantera data. Saknas ännu bra sammanfattning av längd och matchningsförekomster.
+
+**2017-05-26**  
+Var hemma p.g.a. illamående. Jobbade ändå på med script för datahantering. Vissa funktioner hade blivit komplicerade så förenklade dem till mindre script. Fortsatt skrivit text om data och lagt in en tabell för förståelse av data. Börjat fundera på om ytterligare rensning av data kan göras med hjälp av längden på det överlappade området och när det är större brott i contigerna så att denna längd diffar stort mellan dem.
