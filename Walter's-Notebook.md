@@ -32,3 +32,6 @@ Lyckades till slut skapa en fil med alla kontiger och deras längd
 
 ### 26.5
 ![](https://i.imgur.com/m4Ss7iJ.png)
+
+
+Här kan vi se hur långa kontigerna är. Det verkar som att korta kontiger redan är bortsorterade
