@@ -14,8 +14,10 @@ För att pussla ihop data så har först enskilda contiger matchats mot varandra
 > I den första raden är id1 en kod för identiteten för den första contigen. S1 och E1 är den första positionen och sista positionen i den första contigen som är gemensam med den andra contigen, som markeras med {klammer}-parenteser. Positioner räknas från 0. L1 är längden för den första sekvensen. %.f anger andelen positioner i snittet som överensstämmer mellan två contiger.
 I den andra raden så är S2, E2 och L2 mått för den andra contigen som motsvarar dem i den första contigen. Rx är ett värde på i vilken riktning som den andra contigen har matchats mot den första contigen. Om man tänker sig en referensriktning för den DNA-kedja som ska kartläggas, så vet man *inte* vid läsning och registrering av en contig om det sker i referensriktningen eller ej. Så därför testas contiger för matchning emellan i båda riktningarna och det sker då genom att den andra contigen läses i både framåt och bakåt relativt hur den registrerades. Om matchningen sker i inläsningsriktningen så kodas det med en 0, annars med 1.
 
-## Avsnitt om problemet (ska skrivas)
--Antal contiger total längd relativt hela granens DNA-sträng samt längd på de delar som tror innehålla gener. Referens till texterna nedan.
+## Avsnitt om problemet, anteckningar (ska skrivas/redigeras)
+* Vi ska hitta grupper av observationer vars överlappningar har hög komplexitet.
+* Antal contiger total längd relativt hela granens DNA-sträng samt längd på de delar som tror innehålla gener. Referens till texterna nedan. Andel av strängen som innehåller gener.
+* Felaktiga matchningar hjälper inte till med att lösa denna gruppering. Men de kan kanske hjälpa till att hitta delar på contiger som har låg komplexitet. Med detta så kan contiger i kanterna kortas ned. Kanske kan det också användas för att dela upp en kedja i två delar om det ligger ett område med låg komplexitet i dess mitt. Detta kan kanske göras med grafer genom algoritmer så att en sökstruktur i så fall inte sammanbinder två delgrafer eftersom de har en contig emellan sig som verkar ha mycket brus i dess mitt. Kanske kan detta göras i en sökning, eller som i ett andra steg. 
 
 ## Egenskaper och problem med data
 För genomföra uppgiften så måste data rensas innan den faktiska analysen av olika contiger och deras kopplingar till varandra analyseras. Det ursprungliga datasetet är på 64,1 miljoner rader och 11,4 miljoner contiger så en reducering är också önskad för att göra analysen hanterlig. Mycket av detta sker med UNIX-verktyg.
