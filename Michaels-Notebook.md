@@ -19,4 +19,5 @@ I Spår B kom man fram till att fördelningen för antalet överlapp per contig 
 Inlägg 3
 Datum: 2017-05-26
 
-Fördelningen för antal överlapp efter datareduktion (Spår A)
+Fördelningen för antal överlapp efter datareduktion (Spår A).
+![](https://image.ibb.co/iA75Ca/bokeh_plot.png)
