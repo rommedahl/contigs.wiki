@@ -59,4 +59,6 @@ För att hitta denna stig kan vi använda en implementation av BFS där varje no
 
 Avslutade dagen med att skriva en diameteralgoritm och tillhörande test. Algoritmen är probabilistisk och tar som argument ett BFS-träd som skapas vid BFS i grafen och hittar diametern på den. Algoritmen itererar över element i trädet och hittar det som är längst bort. Därefter gör den en ny BFS-sökning utifrån detta hörn och väljer på nytt det hörn som är längst bort från detta. Detta upprepas k gånger (k ges som argument av användaren, default 5). Det längsta uppmätta avståndet från proceduren sparas som diametern. Funktionen returnerar också de hörn som utgör stigen som diametern representerar
 
+## 27.5
 
+Vi börjar testa de sista stegen i vår plan. Vi diskuterade hur vi kan rensa datan vidare. Jag skrev en metod i grafen som räknar ut diametern på alla delgrafer till huvudgrafen och skriver ut de noder som finns på diameterns stig till filer. Varje file representerar då en partition av datan som enbart behåller de kontiger som utgör stommen av varje delgraf
