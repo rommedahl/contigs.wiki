@@ -30,7 +30,12 @@ Detta kan korrigeras genom att ordningen på kolumnerna i raderna standardiseras
 Efter den icke destruktiva datareduceringen så innehåller datasetet `64042260` observationer samt `11393435` contiger och beräkningar i avsnitten nedan görs på detta.
 
 ### Ytterligare datareducering
-Ytterligare reducering av data sker utifrån datas beskaffenhet är till syfte att ta bort onödig och överflödig information för att minska datamängden och förenkla senare dataanalys. Nedan presenteras var för sig ett antal koncept och idéer om hur detta kan göras, och sedan följer en diskussion om hur och i vilken ordning det bäst genomförs.
+Ytterligare reducering av data sker utifrån datas beskaffenhet är till syfte att ta bort onödig och överflödig information för att minska datamängden och förenkla senare dataanalys.
+Hur reduceringen sker påverkar också den senare grafanalysen som diskuteras senare.
+Om datareducering sker seriellt så kan ett steg påverka vilka observationer som senare tas bort.
+Så en väg är att istället exportera listor på contiger eller överlappningar som man vill behålla eller kasta för att sedan göra denna reduktion på ursprunglig data. Ett annat sätt är att lagra vissa koncept nedan som grafinformation eller låta graffunktioner/metoder beräkna dessa. Det är nog dock bra att i hög utsträckning göra beräkningar innan och skicka med dem som argument till hörn och kanter så att algoritmerna kan fokusera på att finna delgrafer.
+
+Nedan presenteras var för sig ett antal koncept och idéer om hur detta kan göras, och sedan följer en diskussion om hur och i vilken ordning det bäst genomförs.
 
 #### Helt överlappade contiger
 Om man undersöker data så finner man överlappningar där den ena mindre contigen helt ryms inom sekvensen hos den andra.
@@ -45,7 +50,7 @@ Om man undersöker data så finner man överlappningar där den ena mindre conti
 Detta innebär att den kortare contigen inte tillför något data som inte den längre contigen redan innehåller. Utifrån det resonemanget så kan denna observation kastas. Den skulle dock kunna vara informativ om det är så att den kortare contigen innehåller överlappningar till relevanta contiger som den längre contigen saknar överlappningar till. Detta borde dock inte vara fallet i de intressanta delarna av DNA-t med hög komplexitet. En hypotes som skulle tala för att ta bort dessa observationer är att de är felaktiga matchningar av korta contiger med låg komplexitet matchat mot andra sekvenser med låg komplexitet. En enskild borttagning av dessa observationer innebär en stor minskning med 65 % till 22,4 miljoner `(22399179)` observationer på ursprunglig data. En borttagning av en observation enligt denna princip beror bara på information som ryms inom observationen. Därmed så påverkas inte den av hur data reducerats i övrigt. Borttagning kan göras med `awk` genom en villkorssats för observationer enligt illustrationen ovan.
 
 #### Återkommande par av contiger
-I datasetet så förekommer det att två contiger samtidigt förekommer i flera observationer, dvs de har inte ett unikt par av contiger. Det är inte rimligt och i dessafall så kan högst en observation vara korrekt, och det är möjligt att någon av dessa observationer är det. Möjliga lösningar på detta skulle kunna vara att man behåller den observation som har som högst andel gemensamma positioner, eller att man hanterar detta med algoritmer den senare analysen av graferna. Det är dock möjligt att contiger som matchar på flera ställen gör det för att de har låg komplexitet, vilket skulle vara ett argument för att ta bort dem. I det ursprungliga datasetet så är det `1016616` observationer med denna egenskap och de kan tas bort med [`uniq`](http://www.thegeekstuff.com/2013/05/uniq-command-examples/). Denna status bygger dock på flera rader. En rad som med denna borttagningsmetod skulle raderas i det ursprungliga datasetet kan eventuellt bli kvar om tidigare reduktion av data  har gjort en observations par av contiger unikt.
+I datasetet så förekommer det att två contiger samtidigt förekommer i flera observationer, dvs de har inte ett unikt par av contiger. Det är inte rimligt och i dessa fall så kan högst en observation vara korrekt, och det är möjligt att någon av dessa observationer är det. Möjliga lösningar på detta skulle kunna vara att man behåller den observation som har som högst andel gemensamma positioner, eller att man hanterar detta med algoritmer den senare analysen av graferna. Det är dock möjligt att contiger som matchar på flera ställen gör det för att de har låg komplexitet, vilket skulle vara ett argument för att ta bort dem. I det ursprungliga datasetet så är det `1016616` observationer med denna egenskap och de kan tas bort med [`uniq`](http://www.thegeekstuff.com/2013/05/uniq-command-examples/). Denna status bygger dock på flera rader. En rad som med denna borttagningsmetod skulle raderas i det ursprungliga datasetet kan eventuellt bli kvar om tidigare reduktion av data  har gjort en observations par av contiger unikt.
 
 #### Antal matchningar av contiger
 * Contiger som matchar ofta har låg komplexitet och motsatt?
@@ -65,6 +70,14 @@ Det kan tänkas att överlappningar som är väldigt korta i större utsträckni
 #### Längd på överlappningar och utskjutande del
 Missmatchningar i längden av det överlappade området mellan de två contigerna. Detta kan ske även vid en korrekt matchning, men vissa brott är på flera tusen bp. Kanske göra en rensning utifrån detta? 
 
+## Implementering av datareducering och påverkar den fortsatta analysen
+Om en reducering sker utifrån en överlappnings egenskaper som t.ex. den sker inom den ena contigen, eller längden på överlappningen, så kommer detta primärt att reducera antalet kanter. Detta kan skapa hörn utan några kanter, som om rensningen är väl utförd är önskvärd då de då inte är intressanta.
+Rensning utifrån information om contiger, som till exempel dess längd eller hur många matchningar den har, så är det som att i grafen ta bort ett hörn, och därmed också alla kanter kopplade till den och då också eventuellt ännu fler hörn.
+
+
+
+# Slask
+
 > **Mått på data**
 >
 > | N              	| Ursp. 	| Första 	| Andra 	|
@@ -76,15 +89,11 @@ Missmatchningar i längden av det överlappade området mellan de två contigern
 > | Kortaste contig    	|  950 		|  968  	|       	|
 > | Total längd    	|  70 G 	|  61 G  	|       	|
 
-# Slask
-
 I en graf kan ett snitt betraktas som en kant mellan två sekvenser som då utgör hörn, där kanten innebär att de har en relation.
 
 I exemplet
 
 Andelen matchande positioner i snittet skulle kunna ses som ett avstånd, eller för att välja snitt när två stycken är i konflikt.
-
-
 
 **Data efter körning av dataDanalysis på orginaldata**  
 64056772 rader  
@@ -133,3 +142,5 @@ Var hemma p.g.a. illamående. Jobbade ändå på med script för datahantering. 
 
 **2017-05-26**  
 Fick en tanke om att en contigs längd relativt den sammanlagda längden av överlappningar kan användas för att tolka om det är en contig med stor andel monotona sekvenser. Jag kallar detta för överlappningsgrad.
+Funderade på hur rensningen av data påverkar data utifrån grafanalysen och sammanfattade det i texten.
+Funderar också på om en del data som nämns ovan kanske bör läggas till i M4 filen i ett visst skede, så att det sedan kan tas med in i grafanalysen istället för före dessa rensas bort.
