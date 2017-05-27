@@ -71,6 +71,6 @@ Detta fungerar när vi kör scriptet på sample-filen, men när vi provar att k�
  
     RecursionError: maximum recursion depth exceeded
 
-Som verkar gå igång på iteratorn för bfs-trädet. Jag kommer skriva om bfs-trädstrukturen så att den sparar varje branchpoint i en lista så att vik na komma runt rekursionsproblemet. 
+Som verkar gå igång på iteratorn för bfs-trädet. Jag kommer skriva om bfs-trädstrukturen så att den sparar varje branchpoint i en lista så att vi kan komma runt rekursionsproblemet. 
 
 
