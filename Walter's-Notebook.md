@@ -67,8 +67,10 @@ Syntax för att mata in data i grafstrukturen
 
     cat path/to/dataset | python path/to/graph_representation.py 0 -stdin
 
-Detta fungerar när vi kör scriptet på sample-filen, men när vi provar att köra den på huvuddatafilen dyker det upp 
+Detta fungerar när vi kör scriptet på sample-filen, men när vi provar att köra den på huvuddatafilen dyker det upp
+ 
     RecursionError: maximum recursion depth exceeded
+
 Som verkar gå igång på iteratorn för bfs-trädet. Jag kommer skriva om bfs-trädstrukturen så att den sparar varje branchpoint i en lista så att vik na komma runt rekursionsproblemet. 
 
 
