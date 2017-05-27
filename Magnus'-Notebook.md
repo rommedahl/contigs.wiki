@@ -57,9 +57,9 @@ Working on pipeability of the two python scripts I have created so far. Usage:
 
 
 #### Second update
-Have refactored some code in both the graph_representation and in the connection_distribution script. Fixed stdin information reading in the histogram generator. Not sure if we want to pipe to the graph representation. 
+Have refractored some code in both the graph_representation and in the connection_distribution script. Fixed stdin information reading in the histogram generator. Not sure if we want to pipe to the graph representation. 
 
 Now the graph representation python program have similar pipeability. I read through some bash scripts to understand how we filter data better. Personally I prefer have functionality bound to python scripts because of debuggability and testability and extensibility, but piping sure is concise.
 
-
-
+### 27th of May 2017
+Dear notebook, today I have spent some time reading the other team members notebooks, thinking about how we can let these notebooks constitute the foundation of a report. 
