@@ -57,7 +57,7 @@ Working on pipeability of the two python scripts I have created so far. Usage:
 
 
 #### Second update
-Have refractored some code in both the graph_representation and in the connection_distribution script. Fixed stdin information reading in the histogram generator. Not sure if we want to pipe to the graph representation. 
+Have refactored some code in both the graph_representation and in the connection_distribution script. Fixed stdin information reading in the histogram generator. Not sure if we want to pipe to the graph representation. 
 
 Now the graph representation python program have similar pipeability. I read through some bash scripts to understand how we filter data better. Personally I prefer have functionality bound to python scripts because of debuggability and testability and extensibility, but piping sure is concise.
 
@@ -65,3 +65,5 @@ Now the graph representation python program have similar pipeability. I read thr
 Dear notebook, today I have spent some time reading the other team members notebooks, thinking about how we can let these notebooks constitute the foundation of a report in sharelatex. Considering whether this might constitute a good structure for the report: 
 
 http://www.cs.ucl.ac.uk/current_students/msc_cgvi/projects/project_report_structure/
+
+I have begun tinkering with the ShareLatex document. And I have added some errorhandling to the graph_representation.py file. I have also written some bashscripts togheter with Marcus and argued that we need a mother-script, easily configurable, coordinating the data filtering with the graph-algorithm.
