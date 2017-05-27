@@ -32,6 +32,21 @@ Som vi ser har dem flesta contigerna ett överlapp i vår reducerade data. Det s
 
 **Inlägg 4**
 
-Datum: 2017-05-27
+Datum: 2017-05-26
 
 Testat att läsa in det reducerade data på 22399179 rader med pythonscriptet: graph_representation.py. Det tog cirka 16 min att skapa en graf. Frågan är om man behöver göra mer initial reduktion. Den initiala reduktionen av data görs i princip endast för att bf-sökningarna och "klusteringen" ska var genomförbara. Den slutliga outputen kommer bestå av flera filer (kluster) som innehåller de matchningar som ligger på den kortaste vägen mellan ändpunkterna.   
+
+**Inlägg 5**
+
+Datum: 2017-05-27
+
+Idag har jag skrivit ett test för funktionen graph_dictionary_creator i modulen graph_representation. Sen la jag upp en ShareLatex sida som vi ska skriva rapporten i. Vidare har vi haft ett gruppmöte. Strukturen på resultatet kommer se ut som följande:
+
+1. Ett shellscript för datareduktion kommer finnas som förmodligen kommer bestå av tre alternativ: 'kvotreduktion' (Utveckling av tidigare spår B) ,'reduktion av helt inneslutna contigs' (tidigare spår A), 'reduktion av inneslutna contigs' (Utveckling av tidigare spår A). Närmare beskrivning av alternativen kommer.
+
+2. Ett pythonprogram som läser in reducerad data på överlapp och skapar en graf där hörnen är contigs och kanterna är överlappen. programmet klustrar sedan data genom att först dela upp alla sammanhängande hörn i subgrafer (genom bfs) och sedan markerar de contigs som ligger på diametern. Därefter skapar programmet filer som innehåller dem markerade contigsen.
+
+
+En idé är att ha en python interface interface där användaren väljer vilken initial datareduktion som ska användas. Efter användaren har valt så sätter reduktionen igång, det reducerade data pipas sedan till graphmodulen som tillslut skickar ut filerna.  
+
+  
