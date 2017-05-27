@@ -62,3 +62,13 @@ Avslutade dagen med att skriva en diameteralgoritm och tillhörande test. Algori
 ## 27.5
 
 Vi börjar testa de sista stegen i vår plan. Vi diskuterade hur vi kan rensa datan vidare. Jag skrev en metod i grafen som räknar ut diametern på alla delgrafer till huvudgrafen och skriver ut de noder som finns på diameterns stig till filer. Varje file representerar då en partition av datan som enbart behåller de kontiger som utgör stommen av varje delgraf
+
+Syntax för att mata in data i grafstrukturen
+
+    cat path/to/dataset | python path/to/graph_representation.py 0 -stdin
+
+Detta fungerar när vi kör scriptet på sample-filen, men när vi provar att köra den på huvuddatafilen dyker det upp 
+    RecursionError: maximum recursion depth exceeded
+Som verkar gå igång på iteratorn för bfs-trädet. Jag kommer skriva om bfs-trädstrukturen så att den sparar varje branchpoint i en lista så att vik na komma runt rekursionsproblemet. 
+
+
