@@ -48,7 +48,13 @@ Detta innebär att den kortare contigen inte tillför något data som inte den l
 I datasetet så förekommer det att två contiger samtidigt förekommer i flera observationer, dvs de har inte ett unikt par av contiger. Det är inte rimligt och i dessafall så kan högst en observation vara korrekt, och det är möjligt att någon av dessa observationer är det. Möjliga lösningar på detta skulle kunna vara att man behåller den observation som har som högst andel gemensamma positioner, eller att man hanterar detta med algoritmer den senare analysen av graferna. Det är dock möjligt att contiger som matchar på flera ställen gör det för att de har låg komplexitet, vilket skulle vara ett argument för att ta bort dem. I det ursprungliga datasetet så är det `1016616` observationer med denna egenskap och de kan tas bort med [`uniq`](http://www.thegeekstuff.com/2013/05/uniq-command-examples/). Denna status bygger dock på flera rader. En rad som med denna borttagningsmetod skulle raderas i det ursprungliga datasetet kan eventuellt bli kvar om tidigare reduktion av data  har gjort en observations par av contiger unikt.
 
 #### Antal matchningar av contiger
--Contiger som matchar ofta har låg komplexitet och motsatt? Grafer? Histogram? Före och efter rensning ovan?
+* Contiger som matchar ofta har låg komplexitet och motsatt?
+* Grafer?
+* Histogram?
+* Före och efter rensning ovan?
+
+#### Överlappningsgrad
+Vi har ursprungsdata som om den är jämt fördelad vilket påstås, täcker DNA-kedjan 3,5 ggr. Detta skulle kunna användas för en rensning. Om en summan för en contigs överlappningar är väldigt många gånger större än dess längd så är det nog sannolikt en contig som innehåller ett stort område som är monotont. Detta gäller nog framförallt korta contiger. Denna rensning måste göras på hela datasetet, så kanske då bör göras i Bash? Cata data med längd och längd på överlappning. Kollapsa data summerat på överlappning. Dela summan med längd för en ratio. Sortera. Exportera till fil. Kolla på histogram. Baserat på denna ration välj ut contig ID's som ska behållas/slängas och lagra i en fil. Rensa sedan med denna men då i ett senare steg.
 
 #### Längd på contiger
 -Contiger som är långa har fler matchningar? Grafer? Histogram? Före och efter rensning ovan?
@@ -124,3 +130,6 @@ Lade till ytterligare några metoder om hur man kan hantera data. Saknas ännu b
 
 **2017-05-26**  
 Var hemma p.g.a. illamående. Jobbade ändå på med script för datahantering. Vissa funktioner hade blivit komplicerade så förenklade dem till mindre script. Fortsatt skrivit text om data och lagt in en tabell för förståelse av data. Börjat fundera på om ytterligare rensning av data kan göras med hjälp av längden på det överlappade området och när det är större brott i contigerna så att denna längd diffar stort mellan dem.
+
+**2017-05-26**  
+Fick en tanke om att en contigs längd relativt den sammanlagda längden av överlappningar kan användas för att tolka om det är en contig med stor andel monotona sekvenser. Jag kallar detta för överlappningsgrad.
