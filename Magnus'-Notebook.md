@@ -62,4 +62,6 @@ Have refractored some code in both the graph_representation and in the connectio
 Now the graph representation python program have similar pipeability. I read through some bash scripts to understand how we filter data better. Personally I prefer have functionality bound to python scripts because of debuggability and testability and extensibility, but piping sure is concise.
 
 ### 27th of May 2017
-Dear notebook, today I have spent some time reading the other team members notebooks, thinking about how we can let these notebooks constitute the foundation of a report. 
+Dear notebook, today I have spent some time reading the other team members notebooks, thinking about how we can let these notebooks constitute the foundation of a report in sharelatex. Considering whether this might constitute a good structure for the report: 
+
+http://www.cs.ucl.ac.uk/current_students/msc_cgvi/projects/project_report_structure/
