@@ -76,5 +76,7 @@ Som verkar gå igång på iteratorn för bfs-trädet. Jag kommer skriva om bfs-t
 
 ## 29.5
 
-Ändrade iteratorn i bfs-trädet till att gå på trädet. I skrivande stund har algoritmen kört längre 
+Ändrade iteratorn i bfs-trädet till att gå på trädet. I skrivande stund har algoritmen i en dryg timme och tuffar på bra. Den skriver kontinuerligt ut stigarna till för de olika subgraferna tillsammans med information om hur stor diametern är samt hur stor delgrafen är (detta ger ett analysverktyg för att se hur mycket som har rensats bort i varje kluster). 
+
+Marcus skickade en fil med id på alla kontiger som aldrig täcks helt av någon anna kontig. Jag har skrivit ett bash-script för att välja ut rader från vår redan reducerade datamängd som innehåller dessa kontiger. Jag inser dock att scriptet inte kommer ge rätt resultat då vi ska spara enbart de rader där båda kontiger matchar id från listan, mitt script kollar bara om ett id finns i en rad. 
 
