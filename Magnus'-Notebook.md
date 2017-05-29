@@ -67,3 +67,8 @@ Dear notebook, today I have spent some time reading the other team members noteb
 http://www.cs.ucl.ac.uk/current_students/msc_cgvi/projects/project_report_structure/
 
 I have begun tinkering with the ShareLatex document. And I have added some errorhandling to the graph_representation.py file. I have also written some bashscripts togheter with Marcus and argued that we need a mother-script, easily configurable, coordinating the data filtering with the graph-algorithm.
+
+
+### 28th of May 2017
+
+Dear notebook, today I have mostly outlined and written on the report and discussed various programming challenges, results and strategies with my teammates. The deadline is approaching quite rapidly, and that worries me quite some.
