@@ -74,3 +74,7 @@ Detta fungerar när vi kör scriptet på sample-filen, men när vi provar att k�
 Som verkar gå igång på iteratorn för bfs-trädet. Jag kommer skriva om bfs-trädstrukturen så att den sparar varje branchpoint i en lista så att vi kan komma runt rekursionsproblemet. 
 
 
+## 29.5
+
+Ändrade iteratorn i bfs-trädet till att gå på trädet. I skrivande stund har algoritmen kört längre 
+
