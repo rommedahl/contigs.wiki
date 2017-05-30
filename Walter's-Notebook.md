@@ -91,3 +91,8 @@ Jag körde vår grafalgoritm i 230 minuter och fick följande resultat: När 1 9
 - Är vår diameteralgoritm tillräckligt pålitlig?
 
 Som första körning har detta gett oss mycket användbar feedback. En reduktion men 96% gör att vi börjar få datamängd i den storleksordning som vi ursprungligen siktade på. Om vi antar att algoritmen fortsätter att filtrera med samma effektivitet så kommer vi få ett slutresultat med 350 000 contiger att skicka vidare - detta är en mycket god reduktion från de ursprungliga 11 miljonerna. Vi måste jobba vidare med vår indata för att minska belastningen på algoritmen och även försöka filtrera datan för att få mer intressanta delproblem. 
+
+
+## 30.5
+
+Efter diskussion med Lars på förmiddagen bestämde vi oss för att slopa diameteridén och istället endast titta på delgrafer. Marcus gjorde en ny filtering som endast behåller supercontiger (contiger som aldrig helt innefattas av andra) och då blev slutresultat en fil med 336 434 delgrafer på 44,5 MB.
