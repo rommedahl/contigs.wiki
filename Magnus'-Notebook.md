@@ -72,3 +72,7 @@ I have begun tinkering with the ShareLatex document. And I have added some error
 ### 28th of May 2017
 
 Dear notebook, today I have mostly outlined and written on the report and discussed various programming challenges, results and strategies with my teammates. The deadline is approaching quite rapidly, and that worries me quite some.
+
+### 29th of May 2017
+
+Dear notebook,today I have discussed assumptions about the database and specifics about what is expected from  us with Lars Arvestad and my team. Other than that, we have discussed which filtering algorithms that is appropriate in the team and I have worked quite a bit on the report.  
