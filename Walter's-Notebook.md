@@ -97,4 +97,4 @@ Som första körning har detta gett oss mycket användbar feedback. En reduktion
 
 Efter diskussion med Lars på förmiddagen bestämde vi oss för att slopa diameteridén och istället endast titta på delgrafer. Marcus gjorde en ny filtering som endast behåller supercontiger (contiger som aldrig helt innefattas av andra) och då blev slutresultat en fil med 336 434 delgrafer på 44,5 MB.
 
-Idag har jag jobbat på att skriva funktionalitet för att skriva utdata för grafen och även börjat rensa fram ett slutgiltigt script för grafen. Vi skriver på slutrapporten tillsammans och diskuterar även andra filtreringsalternativ för att se om det genererar andra resultat. 
+Idag har jag jobbat på att skriva funktionalitet för att skriva utdata för grafen och även börjat rensa fram ett slutgiltigt script för grafen. Vi skriver på slutrapporten tillsammans och diskuterar även andra filtreringsalternativ för att se om det genererar andra resultat. Själv är jag ganska nöjd med det resultat vi redan fått men tycker vi ska göra ett försök och se vad som händer. 
