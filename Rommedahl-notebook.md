@@ -170,3 +170,9 @@ Funderar också på om en del data som nämns ovan kanske bör läggas till i M4
 Funderade mycket på problemet idag och kom på hur man genom att räkna matchningar i på olika delar av contigerna kan hitta ändarna på områdena med hög komplexitet. Har också en ide om man kan räkna ut denna statistik för hörnen i genom korsanalys över contigerna.
 Har också funderat på hur detta kan införlivas i Python. Det bör göras en separat inläsning av hörnen med denna och annan information, och kanterna läggs till separat.
 Har också funderat på parallellisering av programmet. Själva datainläsning borde vara enkel att göra med flera processer. Algoritmerna är svårare. Det är lätt att starta flera, men frågan är hur de ska hantera en situation där de finner en annan graf. Om en algoritm finner en komplett graf så skulle de helt enkelt kunna förenas. Frågan är dock hur två algoritmer som är aktiva och möts i ett hörn ska lösa det problemet. Det går säkert också att låta de sammanfogas och fortsätta i en egen process, men det är inte helt enkelt hur det ska lösas.
+
+**2017-05-29**  
+Rensat och förenklat i Bashscripten. Producerat information över datasetet för att kunna sortera ut observationer till körning i grafanalysen. Skrivit en bashfunktion i en m4-fil enbart behåller de contiger som finns i en lista.
+
+**2017-05-30**  
+Producerat fler filer till analys i graferna. Kvalitetssäkrat kod och skrivit enhetstester. Börjat att fundera på en huvudfunktion för hela processen. Den borde kunna skrivas rätt så kort i och med de modulära mindre programmen.
