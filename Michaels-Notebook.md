@@ -49,4 +49,13 @@ Idag har jag skrivit ett test för funktionen graph_dictionary_creator i modulen
 
 En idé är att ha en python interface interface där användaren väljer vilken initial datareduktion som ska användas. Efter användaren har valt så sätter reduktionen igång, det reducerade data pipas sedan till graphmodulen som tillslut skickar ut filerna.  
 
+
+**Inlägg 6**
+
+Datum: 2017-05-30
+
+Ett mindre bakslag, vi kan inte använda diametern för den slutliga rensningen på grund av att alla matchningar inte existerar i data. Den slutgiltiga outputen blir således klustrena som skrivs ut till filer.
+
+Vidare hade jag skrivit om  "write_diameter_path_to_file" funktionen så att den körde "component_diameter" funktionen med multiprocessing. Detta funkade på 10000 men gav ett rekursionsfel vid större datamängder. Eftersom component_diameter inte kommer att användas i slutprogrammet är detta inte ett problem.   
+
   
