@@ -76,3 +76,6 @@ Dear notebook, today I have mostly outlined and written on the report and discus
 ### 29th of May 2017
 
 Dear notebook,today I have discussed assumptions about the database and specifics about what is expected from  us with Lars Arvestad and my team. Other than that, we have discussed which filtering algorithms that is appropriate in the team and I have worked quite a bit on the report.  
+
+### 30th of May 2017
+Dear notebook, today I have worked on the report. Adding to and rewriting the text and improving the disposition and the formatting. 
