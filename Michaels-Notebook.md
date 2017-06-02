@@ -56,6 +56,24 @@ Datum: 2017-05-30
 
 Ett mindre bakslag, vi kan inte använda diametern för den slutliga rensningen på grund av att alla matchningar inte existerar i data. Den slutgiltiga outputen blir således klustrena som skrivs ut till filer.
 
-Vidare hade jag skrivit om  "write_diameter_path_to_file" funktionen så att den körde "component_diameter" funktionen med multiprocessing. Detta funkade på 10000 men gav ett rekursionsfel vid större datamängder. Eftersom component_diameter inte kommer att användas i slutprogrammet är detta inte ett problem.   
+Vidare hade jag skrivit om  "write_diameter_path_to_file" funktionen så att den körde "component_diameter" funktionen med multiprocessing. Detta funkade på 10000 men gav ett rekursionsfel vid större datamängder. Eftersom component_diameter inte kommer att användas i slutprogrammet är detta inte ett problem.  
+
+**Inlägg 7**
+
+Datum: 2017-06-02
+
+Dom senaste tre dagarna har jag skrivit på rapporten. Den börjar närma sig sitt slutstadium. Dom initiala filtreringsmetoderna; spår A och B är kvar. Den slutgiltiga versionen av spår A är att alla rader med contiger som är inneslutna av en eller två andra contiger tas bort. Två olika tröskelvärden för spår B ska testas (15 och 20). Tanken är att ett moderscript ska finnas där användaren ska kunna välja dels vilken filtreringsmetod som ska köras innan det pipas till grafrepresentationen som delar upp data i sammanhängande contiger och dels vilket tröskelvärde som ska användas om metod B väljs.
+
+Det finns två tydliga invändningar till rensningsmetoderna.
+
+**Invändning mot metod A**: Rader med contiger som bara har ett överlapp och där överlappet helt innesluter den andra contigen kommer tas bort. Detta är en oönskad konsekvens av implementeringen av filtreringsmetod A. Eftersom metoden avser att rensa bort överflödig (dubbel) information kommer borttagandet av den beskrivna raden strida mot syftet med metod A.
+
+**Invändning mot metod B**: Antagandet om att monotona områden har många falska överlapp leder till att monotona områden borde ha fler överlapp än komplexa områden. Däremot antar vi att komplexa områden är transitiva (alla överlapp existerar) vilket förmodligen inte är fallet i de monotona. Bortsett från falska överlapp borde då komplexa områden ha fler överlapp än monotona områden.
+
+Invändningarna kommer redas ut lite i rapporten.
+
+Vidare skrev jag också ett bashscript som räknade ut medianen.
+
+   
 
   
