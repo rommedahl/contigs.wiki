@@ -172,7 +172,20 @@ Har också funderat på hur detta kan införlivas i Python. Det bör göras en s
 Har också funderat på parallellisering av programmet. Själva datainläsning borde vara enkel att göra med flera processer. Algoritmerna är svårare. Det är lätt att starta flera, men frågan är hur de ska hantera en situation där de finner en annan graf. Om en algoritm finner en komplett graf så skulle de helt enkelt kunna förenas. Frågan är dock hur två algoritmer som är aktiva och möts i ett hörn ska lösa det problemet. Det går säkert också att låta de sammanfogas och fortsätta i en egen process, men det är inte helt enkelt hur det ska lösas.
 
 **2017-05-29**  
-Rensat och förenklat i Bashscripten. Producerat information över datasetet för att kunna sortera ut observationer till körning i grafanalysen. Skrivit en bashfunktion i en m4-fil enbart behåller de contiger som finns i en lista.
+Rensat och förenklat i Bashscripten. Producerat information över datasetet för att kunna sortera ut observationer till körning i grafanalysen. Skrivit en Bashfunktion som i en m4-fil enbart behåller de contiger som finns i en lista.
 
 **2017-05-30**  
-Producerat fler filer till analys i graferna. Kvalitetssäkrat kod och skrivit enhetstester. Börjat att fundera på en huvudfunktion för hela processen. Den borde kunna skrivas rätt så kort i och med de modulära mindre programmen.
+Producerat fler filer till analys i graferna. Kvalitetssäkrat kod och påbörjat arbetet med enhetstester. Börjat att fundera på en huvudfunktion för hela processen. Den borde kunna skrivas rätt så kort i och med de modulära mindre programmen.
+
+**2017-05-31**  
+Huvudfunktionen är lite mer problematisk än vad jag tänkt då ordningen på urvalen kan påverka den slutliga filen. Har skrivit en funktion som kan behålla contiger som finns i en lista. Men det som är önskvärt är det motsatta, att kunna ta bort listade contiger. Dock så är det skriptet baserat på grep och det verkar göra att det hänger sig.
+
+**2017-06-01**  
+Fortsatt med huvudskriptet main.sh. Det är klart fram till den sista biten då contigerna ska rensas.
+
+**2017-06-02**  
+Trött efter tentan men skrev några fler enhetstester.
+
+**2017-06-03**  
+Har skrivit nästan hela avsnittet om bash, bara slutet klart vilket jag planerar färdigställa samtidigt som jag färdigställer main.sh.
+Stort framsteg då jag lyckades skriva en funktion för att ta bort contiger som baserar sig på join istället för grep. Har hört igenom hela rensningsprocessen igen och har nu enhetstester för alla script. De har visat sig mycket händiga när jag kodade om funktioner då man lätt bara kan köra testet och se om scriptet fortfarande fungerar.
