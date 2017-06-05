@@ -79,3 +79,6 @@ Dear notebook,today I have discussed assumptions about the database and specific
 
 ### 30th of May 2017
 Dear notebook, today I have worked on the report. Adding to and rewriting the text and improving the disposition and the formatting. 
+
+### 31th May - 7th of July 
+I have spent a lot of time on the report and reading up on code that others have written. We also fixed an obscure bug that only occurred on really large graphs.
