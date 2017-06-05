@@ -74,6 +74,11 @@ Invändningarna kommer redas ut lite i rapporten.
 
 Vidare skrev jag också ett bashscript som räknade ut medianen.
 
+**Inlägg 8**
+
+Datum: 2017-06-05
+
+Sista finjusteringarna på rapporten har gjorts och projektet har skickats in.
    
 
   
